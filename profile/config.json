@@ -1,0 +1,58 @@
+{
+  "username": "truongvuxdev",
+  "name": "TRUONGVU",
+  "fullName": "Nguyễn Dương Trường Vũ",
+  "role": "Full Stack Developer",
+  "location": "Ho Chi Minh City, Vietnam",
+  "photo": "avatar.jpg",
+  "about": [
+    [
+      "Building CV-Matching-ML.",
+      "today"
+    ],
+    [
+      "Learning Full Stack Development.",
+      "this week"
+    ],
+    [
+      "Shipped Portfolio Web.",
+      "last month"
+    ],
+    [
+      "Started programming in 2023.",
+      "2023"
+    ]
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Node.js",
+    "Python",
+    "Git",
+    "GitHub"
+  ],
+  "projects": [
+    {
+      "name": "portfolio-web",
+      "url": "https://github.com/truongvuxdev/portfolio-web",
+      "description": "Portfolio Web project.",
+      "language": null,
+      "tags": [
+        "Portfolio",
+        "Web"
+      ]
+    },
+    null,
+    null,
+    null
+  ],
+  "links": {
+    "GitHub": "https://github.com/truongvuxdev",
+    "Instagram": null,
+    "LinkedIn": null,
+    "Email": null
+  }
+}
