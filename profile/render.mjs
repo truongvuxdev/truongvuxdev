@@ -14,7 +14,9 @@ const d=sample?{commits:93,pr:12,issue:5,stars:17,repos:9,primary:{},
   languages:{JavaScript:50,HTML:30,CSS:20},
   days:Array.from({length:365},(_,i)=>[new Date(Date.UTC(2025,0,i+1)).toISOString().slice(0,10),i*37%13%4])}:cache
 const font=fs.readFileSync('node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2')
-const portrait=await sharp('profile/'+c.photo).rotate().resize(48,48).greyscale().raw().toBuffer()
+const portrait=await sharp('profile/'+c.photo).rotate().resize(160,160)
+  .extract({left:26,top:10,width:120,height:120})
+  .greyscale().sharpen({sigma:1.1,m1:1,m2:1.6}).raw().toBuffer()
 const glyphs={
  A:'0e11111f111111',B:'1e11111e11111e',C:'0f10101010100f',D:'1e11111111111e',
  E:'1f10101e10101f',F:'1f10101e101010',G:'0f10101711110f',H:'1111111f111111',
@@ -64,11 +66,25 @@ for(const dark of [false,true]){
    if(!dark)manifest.push({id,alt:alt+(sample&&data?' (Sample data)':''),width:w===1280?100:w===630?49:23,url})
  }
  const shades=dark?['#411013','#721116',p[2],p[3],p[4],'#ff9894','#ffcec4']:['#40070a','#69090c',p[4],p[3],p[2],'#f6aca5',p[1]]
- const photo=seq(1600,i=>{
-   const x=i%40,y=i/40|0,v=portrait[(y+2)*48+x+5]
-   const outside=((x-20)/15)**2+((y-20)/19)**2>1 && (y<33||x>34)
-   return sq(44+x*8.9,33+y*8.9,7.6,outside?p[0]:shades[Math.min(6,Math.floor(v/25))],(x+y)*13)
+ const tones=[dark?'#13090a':'#21090a',...shades,'#fff3e9']
+ const colors=seqIndex=> {
+   const a=Math.min(7,Math.floor(seqIndex/4))
+   const f=seqIndex/4-a
+   return '#'+seq(3,j=>{
+     const channel=k=>parseInt(tones[k].slice(1+j*2,3+j*2),16)
+     return Math.round(channel(a)*(1-f)+channel(a+1)*f).toString(16).padStart(2,'0')
+   })
+ }
+ // Group pixels by diagonal and shade to keep the animation lightweight.
+ const bands=Array.from({length:30},()=>new Map())
+ portrait.forEach((v,i)=>{
+   const x=i%120,y=Math.floor(i/120)
+   const band=bands[Math.floor((x+y)/8)]
+   const tone=Math.round(32*Math.pow(Math.min(1,v/190),0.76))
+   band.set(tone,(band.get(tone)||'')+`M${42+x*3} ${30+y*3}h3v3h-3Z`)
  })
+ const photo=bands.map((band,i)=>group([...band].map(([tone,path])=>
+   `<path shape-rendering="crispEdges" fill="${colors(tone)}" d="${path}"/>`).join(''),i*34,'beam')).join('')
  const name=seq(47*9,i=>{
    const x=i%47,y=i/47|0,a=x-Math.floor((48-c.name.length*6)/2)
    const line=glyphs[c.name[a/6|0]]?.slice((y-1)*2,y*2)
